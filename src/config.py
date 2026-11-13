@@ -19,7 +19,7 @@ LR = {
     "scratch": 1e-3,       # CNN sans pré-entraînement
 }
 
-SPLIT = (0.714, 0.143, 0.143)   # train / val / test, stratifié PAR PATIENT (indicatif)
+SPLIT = (0.7, 0.15, 0.15)   # train / val / test,stratifié PAR PATIENT (approximatif)
 SPLITS_CSV = "splits/splits.csv"
 DATASET = "kmljts/pneumonia-multiclass"
 MEAN = [0.485, 0.456, 0.406]    # statistiques ImageNet
