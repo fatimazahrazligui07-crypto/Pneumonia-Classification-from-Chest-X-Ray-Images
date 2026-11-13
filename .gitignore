@@ -1,0 +1,7 @@
+data/
+*.pth
+*.pt
+*.h5
+__pycache__/
+.venv/
+results/**/*.pth
