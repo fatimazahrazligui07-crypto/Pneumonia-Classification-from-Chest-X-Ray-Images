@@ -9,6 +9,7 @@ MIN_DELTA = 0.001    # amélioration minimale de l'accuracy de validation (0,1 p
 NUM_WORKERS = 2            # mettre 0 en local sous Windows si erreur DataLoader
 OPTIMIZER = "adamw"
 WEIGHT_DECAY = 1e-4
+BALANCE_TRAIN = True   # équilibre les 3 classes du train par suréchantillonnage + augmentation
 
 CLASSES = ["NORMAL", "PNEUMONIA_BACTERIAL", "PNEUMONIA_VIRAL"]   # ordre alphabétique
 NUM_CLASSES = 3

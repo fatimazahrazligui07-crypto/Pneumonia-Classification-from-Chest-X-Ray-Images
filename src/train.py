@@ -4,6 +4,9 @@ Arrêt anticipé (early stopping) : l'entraînement s'arrête quand l'accuracy d
 ne progresse plus de C.MIN_DELTA pendant C.PATIENCE époques consécutives.
 C.EPOCHS est alors le nombre MAXIMUM d'époques.
 
+Équilibrage : si C.BALANCE_TRAIN est True, le train est équilibré dans data.py
+(suréchantillonnage) et la loss n'est donc PAS pondérée.
+
 Usage :
     python -m src.train --model vgg19 --strategy feature_extraction
     python -m src.train --model vgg19 --strategy full_ft --max_batches 2 --epochs 1   # test rapide
@@ -72,7 +75,15 @@ def main(a):
     train_l, val_l, test_l, classes = get_dataloaders()
     model = get_model(a.model, len(classes), a.strategy).to(device)
 
-    loss_fn = nn.CrossEntropyLoss(weight=get_class_weights().to(device))
+    # MODIFIÉ : train équilibré -> loss non pondérée ; sinon loss pondérée (ancien mode)
+    if C.BALANCE_TRAIN:
+        loss_fn = nn.CrossEntropyLoss()
+    else:
+        loss_fn = nn.CrossEntropyLoss(weight=get_class_weights().to(device))
+    print(f"Équilibrage du train : {C.BALANCE_TRAIN} | "
+          f"loss {'non pondérée' if C.BALANCE_TRAIN else 'pondérée'} | "
+          f"images d'entraînement : {len(train_l.dataset)}")      # MODIFIÉ
+
     params = [p for p in model.parameters() if p.requires_grad]
     opt = torch.optim.AdamW(params, lr=C.LR[a.strategy], weight_decay=C.WEIGHT_DECAY)
 
@@ -128,6 +139,8 @@ def main(a):
                 stopped_early=stopped_early, patience=C.PATIENCE,
                 min_delta=C.MIN_DELTA, epochs=epochs, batch_size=C.BATCH_SIZE, lr=C.LR[a.strategy],
                 optimizer=C.OPTIMIZER, weight_decay=C.WEIGHT_DECAY, seed=C.SEED,
+                balance_train=C.BALANCE_TRAIN,                              # MODIFIÉ
+                n_train_images=len(train_l.dataset),                        # MODIFIÉ
                 device=device)
     with open(f"{out_dir}/info.json", "w") as f:
         json.dump(info, f, indent=2)

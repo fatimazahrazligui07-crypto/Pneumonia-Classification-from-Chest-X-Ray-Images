@@ -5,4 +5,4 @@ data/
 __pycache__/
 .venv/
 results/**/*.pth
-Add-Content .gitignore "`nresults_test/"
+results_test/
