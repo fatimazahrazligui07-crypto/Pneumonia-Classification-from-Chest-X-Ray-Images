@@ -2,6 +2,11 @@ import torch.nn as nn
 
 
 def _block(cin, cout):
+    # Conv2d : applique une convolution avec des filtres 3x3
+    # cin  : nombre de canaux en entrée
+    # cout : nombre de cartes de caractéristiques en sortie
+    # padding=1 : conserve les dimensions spatiales avant pooling
+    # bias=False : désactive le biais car BatchNorm suit la convolution
     return [nn.Conv2d(cin, cout, 3, padding=1, bias=False),
             nn.BatchNorm2d(cout),
             nn.ReLU(inplace=False),

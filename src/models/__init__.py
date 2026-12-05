@@ -11,7 +11,7 @@ REGISTRY = {
     "regnety016": build_regnety016,
     "cnn_scratch": build_cnn_scratch,
     # "coatnet0": build_coatnet0,
-    # "cnn_scratch": build_cnn_scratch,
+    
 }
 
 
