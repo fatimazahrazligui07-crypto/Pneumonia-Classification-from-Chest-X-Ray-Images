@@ -3,7 +3,9 @@
 SEED = 42
 IMG_SIZE = 224
 BATCH_SIZE = 32
-EPOCHS = 15
+EPOCHS = 80          # nombre MAXIMUM d'époques (l'early stopping peut arrêter avant)
+PATIENCE = 7         # arrêt si pas d'amélioration pendant 7 époques consécutives
+MIN_DELTA = 0.001    # amélioration minimale de l'accuracy de validation (0,1 point)
 NUM_WORKERS = 2            # mettre 0 en local sous Windows si erreur DataLoader
 OPTIMIZER = "adamw"
 WEIGHT_DECAY = 1e-4

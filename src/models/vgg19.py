@@ -6,10 +6,10 @@ def build_vgg19(num_classes, strategy):
     m = models.vgg19(weights=models.VGG19_Weights.IMAGENET1K_V1)
     m.classifier[6] = nn.Linear(4096, num_classes)      # nouvelle tête
 
-    if strategy == "feature_extraction":
+    if strategy == "feature_extraction":      # Mesurer la valeur des convolutions ImageNet sans les modifier
         for p in m.features.parameters():
-            p.requires_grad = False                      # seul le classifieur s'entraîne
-    elif strategy == "partial_ft":
+            p.requires_grad = False                       # seul le classifieur s'entraîne
+    elif strategy == "partial_ft":           # Adapter les caractéristiques de haut niveau aux radios
         for p in m.features.parameters():
             p.requires_grad = False
         for p in m.features[28:].parameters():           # dernier bloc convolutif (conv5)
