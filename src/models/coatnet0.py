@@ -30,7 +30,7 @@ def build_coatnet0(num_classes, strategy):
     pretrained = strategy != "scratch"
 
     model = timm.create_model(
-        "coatnet_0_rw_224",
+        "coatnet_0_rw_224.sw_in1k",
         pretrained=pretrained,
         num_classes=num_classes,
     )
@@ -41,7 +41,7 @@ def build_coatnet0(num_classes, strategy):
         for param in model.parameters():
             param.requires_grad = False
 
-        for param in model.head.parameters():
+        for param in model.get_classifier().parameters():
             param.requires_grad = True
 
     # 2. Partial Fine-Tuning :
@@ -57,7 +57,7 @@ def build_coatnet0(num_classes, strategy):
         for param in model.norm.parameters():
             param.requires_grad = True
 
-        for param in model.head.parameters():
+        for param in model.get_classifier().parameters():
             param.requires_grad = True
 
     # 3. Full Fine-Tuning :
