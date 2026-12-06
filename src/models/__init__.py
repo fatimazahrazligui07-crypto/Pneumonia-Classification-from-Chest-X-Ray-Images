@@ -2,17 +2,16 @@
 
 from .vgg19 import build_vgg19
 from .coatnet0 import build_coatnet0
+from .regnety016 import build_regnety016
+from .cnn_scratch import build_cnn_scratch
 
 # from .xception import build_xception
-# from .regnety016 import build_regnety016
-# from .cnn_scratch import build_cnn_scratch
 
 REGISTRY = {
     "vgg19": build_vgg19,
     "coatnet0": build_coatnet0,
-    # "xception": build_xception,
-    # "regnety016": build_regnety016,
-    # "cnn_scratch": build_cnn_scratch,
+    "regnety016": build_regnety016,
+    "cnn_scratch": build_cnn_scratch,
 }
 
 
