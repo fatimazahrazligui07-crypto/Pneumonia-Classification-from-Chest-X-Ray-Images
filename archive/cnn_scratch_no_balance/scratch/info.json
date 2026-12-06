@@ -1,0 +1,23 @@
+{
+  "model": "cnn_scratch",
+  "strategy": "scratch",
+  "classes": [
+    "NORMAL",
+    "PNEUMONIA_BACTERIAL",
+    "PNEUMONIA_VIRAL"
+  ],
+  "total_params": 389667,
+  "trainable_params": 389667,
+  "train_time_sec": 5359.1,
+  "best_val_acc": 0.8261851015801355,
+  "best_epoch": 44,
+  "epochs_run": 59,
+  "max_epochs": 300,
+  "patience": 15,
+  "batch_size": 32,
+  "lr": 0.001,
+  "optimizer": "adamw",
+  "weight_decay": 0.0001,
+  "seed": 42,
+  "device": "cuda"
+}

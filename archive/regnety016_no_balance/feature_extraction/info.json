@@ -1,0 +1,25 @@
+{
+  "model": "regnety016",
+  "strategy": "feature_extraction",
+  "classes": [
+    "NORMAL",
+    "PNEUMONIA_BACTERIAL",
+    "PNEUMONIA_VIRAL"
+  ],
+  "total_params": 10316097,
+  "trainable_params": 10316097,
+  "train_time_sec": 1489.3,
+  "best_val_acc": 0.8408577878103838,
+  "best_epoch": 7,
+  "epochs_run": 14,
+  "stopped_early": true,
+  "patience": 7,
+  "min_delta": 0.001,
+  "epochs": 80,
+  "batch_size": 32,
+  "lr": 0.001,
+  "optimizer": "adamw",
+  "weight_decay": 0.0001,
+  "seed": 42,
+  "device": "cuda"
+}
