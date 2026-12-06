@@ -118,6 +118,18 @@ class XrayDataset(Dataset):
         img = Image.open(os.path.join(self.root, r["path"])).convert("RGB")  # gris -> 3 canaux
         return self.tf(img), self.c2i[r["label"]]
 
+def balance_train_df(df, seed=C.SEED):
+    """Suréchantillonne les classes minoritaires jusqu'à la taille de la plus grande."""
+    counts = df["label"].value_counts()
+    target = counts.max()
+    parts = [df]
+    for label, n in counts.items():
+        if n < target:
+            missing = target - n
+            extra = df[df["label"] == label].sample(
+                missing, replace=missing > n, random_state=seed)
+            parts.append(extra)
+    return pd.concat(parts).reset_index(drop=True)
 
 def get_dataloaders(batch_size=C.BATCH_SIZE, root=None, csv=C.SPLITS_CSV):
     """Retourne train_loader, val_loader, test_loader, classes."""
@@ -127,7 +139,10 @@ def get_dataloaders(batch_size=C.BATCH_SIZE, root=None, csv=C.SPLITS_CSV):
     c2i = {c: i for i, c in enumerate(classes)}
     loaders = {}
     for s, tf in [("train", train_tf), ("val", eval_tf), ("test", eval_tf)]:
-        ds = XrayDataset(df[df["split"] == s], root, tf, c2i)
+        d = df[df["split"] == s]
+        if s == "train" and C.BALANCE_TRAIN:
+           d = balance_train_df(d)
+        ds = XrayDataset(d, root, tf, c2i)
         loaders[s] = DataLoader(ds, batch_size, shuffle=(s == "train"),
                                 num_workers=C.NUM_WORKERS)
     return loaders["train"], loaders["val"], loaders["test"], classes
