@@ -1,0 +1,27 @@
+{
+  "model": "xception",
+  "strategy": "full_ft",
+  "classes": [
+    "NORMAL",
+    "PNEUMONIA_BACTERIAL",
+    "PNEUMONIA_VIRAL"
+  ],
+  "total_params": 20813099,
+  "trainable_params": 20813099,
+  "train_time_sec": 2011.0,
+  "best_val_acc": 0.863431151241535,
+  "best_epoch": 5,
+  "epochs_run": 12,
+  "stopped_early": true,
+  "patience": 7,
+  "min_delta": 0.001,
+  "epochs": 80,
+  "batch_size": 32,
+  "lr": 1e-05,
+  "optimizer": "adamw",
+  "weight_decay": 0.0001,
+  "seed": 42,
+  "balance_train": true,
+  "n_train_images": 5685,
+  "device": "cuda"
+}
