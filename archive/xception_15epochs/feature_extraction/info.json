@@ -1,0 +1,20 @@
+{
+  "model": "xception",
+  "strategy": "feature_extraction",
+  "classes": [
+    "NORMAL",
+    "PNEUMONIA_BACTERIAL",
+    "PNEUMONIA_VIRAL"
+  ],
+  "total_params": 20813099,
+  "trainable_params": 6147,
+  "train_time_sec": 1486.0,
+  "best_val_acc": 0.7979683972911964,
+  "epochs": 15,
+  "batch_size": 32,
+  "lr": 0.001,
+  "optimizer": "adamw",
+  "weight_decay": 0.0001,
+  "seed": 42,
+  "device": "cuda"
+}

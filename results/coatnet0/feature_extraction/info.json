@@ -1,0 +1,27 @@
+{
+  "model": "coatnet0",
+  "strategy": "feature_extraction",
+  "classes": [
+    "NORMAL",
+    "PNEUMONIA_BACTERIAL",
+    "PNEUMONIA_VIRAL"
+  ],
+  "total_params": 26668869,
+  "trainable_params": 2307,
+  "train_time_sec": 2081.1,
+  "best_val_acc": 0.8036117381489842,
+  "best_epoch": 8,
+  "epochs_run": 15,
+  "stopped_early": true,
+  "patience": 7,
+  "min_delta": 0.001,
+  "epochs": 80,
+  "batch_size": 32,
+  "lr": 0.001,
+  "optimizer": "adamw",
+  "weight_decay": 0.0001,
+  "seed": 42,
+  "balance_train": true,
+  "n_train_images": 5685,
+  "device": "cuda"
+}
