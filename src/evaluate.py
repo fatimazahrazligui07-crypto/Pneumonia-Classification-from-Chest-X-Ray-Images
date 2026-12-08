@@ -2,7 +2,7 @@
 
 Usage :
     python -m src.evaluate --model xception
-Sorties dans report/<model>/ :
+Sorties dans results/<model>/evaluation/ :
     summary.csv, metrics_<strategy>.json, roc_<strategy>.png, cm_<strategy>.png
 """
 import argparse
@@ -19,14 +19,14 @@ from sklearn.preprocessing import label_binarize
 STRATEGIES = ["feature_extraction", "partial_ft", "full_ft"]
 
 
-def evaluate(model, strategy, res_dir="results", out_root="report"):
+def evaluate(model, strategy, res_dir="results", out_root="results"):
     d = f"{res_dir}/{model}/{strategy}"
     pr = pd.read_csv(f"{d}/predictions.csv")
     info = json.load(open(f"{d}/info.json"))
     classes, k = info["classes"], len(info["classes"])
     y, yp = pr["y_true"].values, pr["y_pred"].values
     P = pr[[f"p_{c}" for c in classes]].values           # probabilités softmax
-    out = f"{out_root}/{model}"
+    out = f"{out_root}/{model}/evaluation"
     os.makedirs(out, exist_ok=True)
 
     # Métriques par classe et globales
@@ -108,7 +108,7 @@ def main(model):
                    epochs_run=m["epochs_run"], stopped_early=m["stopped_early"])
         rows.append(row)
     df = pd.DataFrame(rows)
-    df.to_csv(f"report/{model}/summary.csv", index=False)
+    df.to_csv(f"results/{model}/evaluation/summary.csv", index=False)
     print(df.round(4).T.to_string())
 
 

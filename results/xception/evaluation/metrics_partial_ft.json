@@ -1,0 +1,41 @@
+{
+  "model": "xception",
+  "strategy": "partial_ft",
+  "n_test": 869,
+  "accuracy": 0.8055235903337169,
+  "precision_macro": 0.791678253285308,
+  "recall_macro": 0.806897159867917,
+  "f1_macro": 0.798003623022122,
+  "auc_macro_ovr": 0.9114457767999061,
+  "auc_per_class": {
+    "NORMAL": 0.9960887644612788,
+    "PNEUMONIA_BACTERIAL": 0.8972261999469637,
+    "PNEUMONIA_VIRAL": 0.8410223659914756
+  },
+  "per_class": {
+    "NORMAL": {
+      "precision": 0.8784313725490196,
+      "recall": 0.986784140969163,
+      "f1-score": 0.9294605809128631,
+      "support": 227.0
+    },
+    "PNEUMONIA_BACTERIAL": {
+      "precision": 0.8391959798994975,
+      "recall": 0.7971360381861575,
+      "f1-score": 0.817625458996328,
+      "support": 419.0
+    },
+    "PNEUMONIA_VIRAL": {
+      "precision": 0.6574074074074074,
+      "recall": 0.6367713004484304,
+      "f1-score": 0.6469248291571754,
+      "support": 223.0
+    }
+  },
+  "total_params": 20813099,
+  "trainable_params": 6794531,
+  "train_time_sec": 2910.3,
+  "best_epoch": 13,
+  "epochs_run": 20,
+  "stopped_early": true
+}
