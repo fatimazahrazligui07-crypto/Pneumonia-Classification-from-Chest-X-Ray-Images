@@ -1,7 +1,7 @@
 """Grad-CAM générique (hooks PyTorch) pour tous les modèles du registre.
 
 Usage :
-    python -m src.gradcam --model regnety016 --strategy partial_ft --n 3
+    python -m src.gradcam --model xception --strategy full_ft --n 3
 """
 import argparse
 import os
@@ -54,7 +54,9 @@ def target_layer(name, model):
     if name == "cnn_scratch":
         return model.features[-1]
     if name == "coatnet0":
-        return model.stages[-1]               # vérifier : sortie 4D (B,C,H,W)
+        return model.stages[-1]
+    if name == "xception":
+        return model.act4
     # xception (ou autre) : dernière Conv2d, à vérifier avec print(model)
     return [m for m in model.modules() if isinstance(m, nn.Conv2d)][-1]
 
@@ -75,6 +77,12 @@ def main(a):
     ckpt = f"results/{a.model}/{a.strategy}/best.pth"
     model.load_state_dict(torch.load(ckpt, map_location=device))
     model.to(device).eval()
+    
+    # Résoudre les couches ReLU in-place qui posent problème pour les gradients
+    for mod in model.modules():
+        if isinstance(mod, nn.ReLU):
+            mod.inplace = False
+            
     cam = GradCAM(model, target_layer(a.model, model))
 
     # Mêmes images pour tous les modèles (seed fixe, split test)
